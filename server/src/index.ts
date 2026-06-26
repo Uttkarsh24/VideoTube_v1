@@ -9,9 +9,9 @@ import { s3UploadQueue } from "./queues/s3queue";
 const checkRedis = async () => {
     try {
         await s3UploadQueue.getJobCounts();
-        console.log("✅ Redis connected — BullMQ queue ready");
+        console.log("Redis connected — BullMQ queue ready");
     } catch (err: any) {
-        console.error("❌ Redis connection failed:", err.message);
+        console.error("Redis connection failed:", err.message);
     }
 };
 

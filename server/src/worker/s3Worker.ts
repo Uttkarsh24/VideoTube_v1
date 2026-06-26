@@ -24,11 +24,11 @@ export const s3Worker = new Worker<S3UploadJob>(
 );
 
 s3Worker.on("ready", () => {
-    console.log("✅ Redis connected — S3 worker ready");
+    console.log("Redis connected — S3 worker ready");
 });
 
 s3Worker.on("error", (err) => {
-    console.error("❌ Redis connection error:", err.message);
+    console.error("Redis connection error:", err.message);
 });
 
 s3Worker.on("completed", (job) => {
