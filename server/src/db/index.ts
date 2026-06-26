@@ -1,6 +1,12 @@
 import mongoose from "mongoose";
 import { DB_NAME } from "../constants";
 
+export const redisConnection = {
+    host: process.env.REDIS_HOST || "localhost",
+    port: Number(process.env.REDIS_PORT) || 6379,
+    maxRetriesPerRequest: null
+};
+
 const connectDB = async (): Promise<void> => {
   try {
     const uri = process.env.MONGODB_URI || process.env.DATABASE_URL;

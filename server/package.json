@@ -23,6 +23,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1075.0",
     "bcrypt": "^5.1.1",
+    "bullmq": "^5.79.1",
     "dotenv": "^16.4.5",
     "get-video-duration": "^5.0.0",
     "hono": "^4.12.27",

@@ -1,6 +1,7 @@
-import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { S3Client} from "@aws-sdk/client-s3";
 import { getVideoDurationInSeconds } from "get-video-duration";
 import { Readable } from "stream";
+import { s3UploadQueue } from "../queues/s3queue";
 
 const s3Client = new S3Client({
     region: process.env.AWS_REGION || "",
@@ -34,14 +35,12 @@ const uploadOnS3 = async (file: any, folder: string = "general"): Promise<S3Uplo
 
         const key = `${folder}/${Date.now()}-${file.name}`;
         
-        const uploadParams = {
-            Bucket: process.env.AWS_BUCKET_NAME || "",
-            Key: key,
-            Body: buffer,
-            ContentType: file.type
-        };
-        
-        await s3Client.send(new PutObjectCommand(uploadParams));
+        await s3UploadQueue.add("upload-file",{
+            fileBuffer:buffer.toString("base64"),
+            mimeType: file.type,
+            s3Key: key,
+            bucket: process.env.AWS_BUCKET_NAME || ""
+        }) 
         
         const url = `https://${process.env.AWS_BUCKET_NAME}.s3.${process.env.AWS_REGION}.amazonaws.com/${key}`;
         return { url, duration };
