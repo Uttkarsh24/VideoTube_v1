@@ -1,0 +1,765 @@
+{
+  "info": {
+    "name": "VideoTube API",
+    "description": "API collection for VideoTube backend migrated to Hono and AWS S3.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Healthcheck",
+      "item": [
+        {
+          "name": "Get Healthcheck Status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/healthcheck",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "healthcheck"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "fullName",
+                  "value": "Test User",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "testuser@gmail.com",
+                  "type": "text"
+                },
+                {
+                  "key": "username",
+                  "value": "testuser",
+                  "type": "text"
+                },
+                {
+                  "key": "password",
+                  "value": "testpassword",
+                  "type": "text"
+                },
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "description": "Avatar image file"
+                },
+                {
+                  "key": "coverImage",
+                  "type": "file",
+                  "description": "Optional cover image file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/register",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"testuser@gmail.com\",\n  \"username\": \"testuser\",\n  \"password\": \"testpassword\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/login",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "login"]
+            }
+          }
+        },
+        {
+          "name": "Logout User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ACCESS_TOKEN}}",
+                "type": "text",
+                "disabled": true
+              }
+            ],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/logout",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "logout"]
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"{{REFRESH_TOKEN}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/refresh-token",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "refresh-token"]
+            }
+          }
+        },
+        {
+          "name": "Change Current Password",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"oldPassword\": \"testpassword\",\n  \"newPassword\": \"newtestpassword\",\n  \"confirmPassword\": \"newtestpassword\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/change-password",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "change-password"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/current-user",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "current-user"]
+            }
+          }
+        },
+        {
+          "name": "Update Account Details",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Updated Name\",\n  \"email\": \"updatedemail@gmail.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/update-account",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "update-account"]
+            }
+          }
+        },
+        {
+          "name": "Update User Avatar",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "avatar",
+                  "type": "file",
+                  "description": "New avatar image file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/avatar",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "avatar"]
+            }
+          }
+        },
+        {
+          "name": "Update User Cover Image",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "coverImage",
+                  "type": "file",
+                  "description": "New cover image file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/cover-image",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "cover-image"]
+            }
+          }
+        },
+        {
+          "name": "Get User Channel Profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/c/:username",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "c", ":username"],
+              "variable": [
+                {
+                  "key": "username",
+                  "value": "testuser"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User Watch History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/users/watch-history",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "users", "watch-history"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Videos",
+      "item": [
+        {
+          "name": "Get All Videos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/videos?page=1&limit=10&query=test&sortBy=createdAt&sortType=desc&userId=",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "videos"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                },
+                {
+                  "key": "query",
+                  "value": "test"
+                },
+                {
+                  "key": "sortBy",
+                  "value": "createdAt"
+                },
+                {
+                  "key": "sortType",
+                  "value": "desc"
+                },
+                {
+                  "key": "userId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Publish A Video",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Test Video Title",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Test Video Description",
+                  "type": "text"
+                },
+                {
+                  "key": "videoFile",
+                  "type": "file",
+                  "description": "Video file"
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "description": "Thumbnail image file"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/videos",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "videos"]
+            }
+          }
+        },
+        {
+          "name": "Get Video By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/videos/:videoId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "videos", ":videoId"],
+              "variable": [
+                {
+                  "key": "videoId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Video",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Updated Title",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Updated Description",
+                  "type": "text"
+                },
+                {
+                  "key": "thumbnail",
+                  "type": "file",
+                  "description": "New thumbnail image"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/videos/:videoId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "videos", ":videoId"],
+              "variable": [
+                {
+                  "key": "videoId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Video",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/videos/:videoId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "videos", ":videoId"],
+              "variable": [
+                {
+                  "key": "videoId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Toggle Publish Status",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/videos/toggle/publish/:videoId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "videos", "toggle", "publish", ":videoId"],
+              "variable": [
+                {
+                  "key": "videoId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tweets",
+      "item": [
+        {
+          "name": "Create Tweet",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"This is a test tweet content!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/tweets",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "tweets"]
+            }
+          }
+        },
+        {
+          "name": "Get User Tweets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/tweets/user/:userId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "tweets", "user", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Tweet",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Updated tweet content!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/tweets/:tweetId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "tweets", ":tweetId"],
+              "variable": [
+                {
+                  "key": "tweetId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Tweet",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/tweets/:tweetId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "tweets", ":tweetId"],
+              "variable": [
+                {
+                  "key": "tweetId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Playlists",
+      "item": [
+        {
+          "name": "Create Playlist",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"My Test Playlist\",\n  \"description\": \"Playlist description here\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/playlists",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "playlists"]
+            }
+          }
+        },
+        {
+          "name": "Get Playlist By Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/playlists/:playlistId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "playlists", ":playlistId"],
+              "variable": [
+                {
+                  "key": "playlistId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Update Playlist",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Playlist Name\",\n  \"description\": \"Updated Playlist Description\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/playlists/:playlistId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "playlists", ":playlistId"],
+              "variable": [
+                {
+                  "key": "playlistId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Playlist",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/playlists/:playlistId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "playlists", ":playlistId"],
+              "variable": [
+                {
+                  "key": "playlistId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Add Video To Playlist",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/playlists/add/:videoId/:playlistId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "playlists", "add", ":videoId", ":playlistId"],
+              "variable": [
+                {
+                  "key": "videoId",
+                  "value": ""
+                },
+                {
+                  "key": "playlistId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remove Video From Playlist",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/playlists/remove/:videoId/:playlistId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "playlists", "remove", ":videoId", ":playlistId"],
+              "variable": [
+                {
+                  "key": "videoId",
+                  "value": ""
+                },
+                {
+                  "key": "playlistId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get User Playlists",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/playlists/user/:userId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "playlists", "user", ":userId"],
+              "variable": [
+                {
+                  "key": "userId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Subscriptions",
+      "item": [
+        {
+          "name": "Get Channel Subscribers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/subscriptions/c/:channelId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "subscriptions", "c", ":channelId"],
+              "variable": [
+                {
+                  "key": "channelId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Toggle Subscription",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/subscriptions/c/:channelId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "subscriptions", "c", ":channelId"],
+              "variable": [
+                {
+                  "key": "channelId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Subscribed Channels",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{BASE_URL}}/api/v1/subscriptions/u/:subscriberId",
+              "host": ["{{BASE_URL}}"],
+              "path": ["api", "v1", "subscriptions", "u", ":subscriberId"],
+              "variable": [
+                {
+                  "key": "subscriberId",
+                  "value": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "http://localhost:8000",
+      "type": "string"
+    }
+  ]
+}
