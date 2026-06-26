@@ -1,9 +1,9 @@
 import dotenv from "dotenv";
-dotenv.config(); // ← move to top before any other imports
+dotenv.config();
 
 import connectDB from "./db/index";
 import { app } from "./app";
-import "./worker/s3Worker"; // ← just import, don't need the named export
+import "./worker/s3Worker";
 import { s3UploadQueue } from "./queues/s3queue";
 
 const checkRedis = async () => {
@@ -21,7 +21,7 @@ connectDB()
 .then(async () => {
     const port = parseInt(process.env.PORT || "8000", 10);
     
-    await checkRedis(); // ← await it so it logs before server starts
+    await checkRedis();
 
     Bun.serve({
         port,
