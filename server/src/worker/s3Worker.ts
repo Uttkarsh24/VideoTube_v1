@@ -1,6 +1,6 @@
 import { Worker,Job } from "bullmq";
 import { PutObjectCommand } from "@aws-sdk/client-s3";
-import { redisConnection } from "../db/index";
+import { redisConnection } from "../config/index";
 import { S3UploadJob } from "../queues/s3queue";
 import { s3Client } from "../utils/s3";
 

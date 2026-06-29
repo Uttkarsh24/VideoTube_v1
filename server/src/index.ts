@@ -1,7 +1,7 @@
 import dotenv from "dotenv";
 dotenv.config();
 
-import connectDB from "./db/index";
+import connectDB from "./config/index";
 import { app } from "./app";
 import "./worker/s3Worker";
 

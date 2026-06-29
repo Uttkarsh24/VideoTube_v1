@@ -1,5 +1,5 @@
 import { Queue } from "bullmq";
-import { redisConnection } from "../db/index";
+import { redisConnection } from "../config/index";
 
 export interface S3UploadJob {
     fileBuffer: string;

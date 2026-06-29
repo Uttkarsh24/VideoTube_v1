@@ -11,6 +11,7 @@ export interface IUser extends Document {
     watchHistory: mongoose.Types.ObjectId[];
     password: string;
     refreshToken?: string;
+    googleId?: string;
     createdAt: Date;
     updatedAt: Date;
     isPasswordCorrect(password: string): Promise<boolean>;
@@ -60,6 +61,11 @@ const userSchema = new Schema<IUser>(
         },
         refreshToken: {
             type: String,
+        },
+        googleId: {
+            type: String,
+            unique: true,
+            sparse: true, // Allows for null values
         }
     },
     {

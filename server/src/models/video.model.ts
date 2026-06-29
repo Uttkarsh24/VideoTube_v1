@@ -1,5 +1,6 @@
 import mongoose, { Schema, Document, AggregatePaginateModel } from "mongoose";
 import mongooseAggregatePaginate from "mongoose-aggregate-paginate-v2";
+import { VideoStatus, videoStatusENUM } from "../constants";
 
 export interface IVideo extends Document {
     videoFile: string;
@@ -12,6 +13,7 @@ export interface IVideo extends Document {
     owner: mongoose.Types.ObjectId;
     createdAt: Date;
     updatedAt: Date;
+    status: VideoStatus;
 }
 
 const videoSchema = new Schema<IVideo>(
@@ -46,6 +48,11 @@ const videoSchema = new Schema<IVideo>(
         owner: {
             type: Schema.Types.ObjectId,
             ref: "User"
+        },
+        status: {
+            type: String,
+            enum: Object.values(videoStatusENUM),
+            default: videoStatusENUM.PENDING,
         }
     },
     {

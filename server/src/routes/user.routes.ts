@@ -10,7 +10,9 @@ import {
     updateUserAvatar,
     updateUserCoverImage,
     getUserChannelProfile,
-    getUserWatchHistory
+    getUserWatchHistory,
+    googleAuth,
+    googleCallBack
 } from "../controllers/user.controller";
 import { verifyJWT } from "../middlewares/auth.middleware";
 import { CustomEnv } from "../types/hono.types";
@@ -19,6 +21,8 @@ const router = new Hono<CustomEnv>();
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);
+router.get("/google",googleAuth);
+router.get("/google/callback",googleCallBack);
 
 // secured routes
 router.post("/logout", verifyJWT, logoutUser);
